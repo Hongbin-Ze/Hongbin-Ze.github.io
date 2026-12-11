@@ -1,7 +1,7 @@
 {% capture anchor %}{% if pub.id %}{{ pub.id }}{% else %}{{ (pub.title | slugify) }}{% endif %}{% endcapture %}
 
 <div class="publication" data-pub='{{ pub | jsonify | escape }}'>
-  <h3 id="{{ anchor }}">{% for award in pub.awards %}<i class="fas fa-{% if award == "Best Paper Award" or award == "Best Academic Demo Award" or award == "Outstanding Paper Award" %}trophy{% else %}award{% endif %} award-icon" title="{{ award }}"></i> {% endfor %}{{ pub.title }}</h3>
+  <h3 id="{{ anchor }}">{% for award in pub.awards %}<i class="fas fa-{% if award contains "Best" or award contains "Outstanding" or award contains "Top 1%" %}trophy{% else %}award{% endif %} award-icon" title="{{ award }}"></i> {% endfor %}{{ pub.title }}</h3>
   <div class="authors">
     {% for author in pub.authors %}{% include person person=author %}{% unless forloop.last %}, {% endunless %}
     {% endfor %}
@@ -20,6 +20,10 @@
     </div>
   {% endif %}
 
+  {% if pub.badge %}
+    <div class="pub-badge">{{ pub.badge }}</div>
+  {% endif %}
+
   {% if pub.description %}
     <p class="description">
       {{ pub.description | markdownify | remove: '<p>' | remove: '</p>' }}
@@ -27,7 +31,7 @@
   {% endif %}
 
   {% if pub.tweet %}
-    <a href="https://twitter.com/intent/tweet?text={{ pub.tweet }}&url={{ site.production_url }}/publications/%23{{ anchor }}&via=domoritz&related=domoritz" class="tweet">
+    <a href="https://twitter.com/intent/tweet?text={{ pub.tweet }}&url={{ site.production_url }}/publications/%23{{ anchor }}&via=HongbinNLP&related=HongbinNLP" class="tweet">
       <i class="fab fa-twitter" aria-hidden="true"></i> <span class="message">{{ pub.tweet }}</span>
     </a>
   {% endif %}
@@ -39,7 +43,7 @@
     </div>
   {% endif %}
 
-  {% if pub.link or pub.pdf or pub.video or pub.blog or pub.slides or pub.doi %}
+  {% if pub.link or pub.pdf or pub.video or pub.blog or pub.slides or pub.doi or pub.code or pub.arxiv or pub.short_doi or pub.html %}
     <div class="extra-links">
     {% if pub.pdf %}
       <a href="{{ pub.pdf }}">
@@ -56,14 +60,14 @@
         <i class="fab fa-html5" aria-hidden="true"></i> HTML
       </a>
     {% endif %}
-	{% if pub.code %}
+    {% if pub.code %}
       <a href="{{ pub.code }}">
-        <i class="fab fa-github" aria-hidden="true"></i> Code
+        <i class="fab fa-github" aria-hidden="true"></i> Code / Data
       </a>
     {% endif %}
     {% if pub.blog %}
       <a href="{{ pub.blog }}">
-        <i class="fas fa-newspaper" aria-hidden="true"></i> Article
+        <i class="fas fa-newspaper" aria-hidden="true"></i> Media
       </a>
     {% endif %}
     {% if pub.video %}
@@ -91,7 +95,7 @@
       </a>
     {% endif %}
     {% if pub.short_doi %}
-      <a href="http://doi.org/{{ pub.short_doi }}">
+      <a href="https://doi.org/{{ pub.short_doi }}">
         <i class="fas fa-anchor" aria-hidden="true"></i> DOI: {{ pub.short_doi }}
       </a>
     {% endif %}

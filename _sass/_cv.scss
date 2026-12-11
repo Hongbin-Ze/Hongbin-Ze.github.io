@@ -108,6 +108,26 @@
   .award {
     color: $brand-color;
     white-space: nowrap;
+
+    .fa-trophy {
+      color: $yellow-color;
+    }
+  }
+
+  .cv-logo {
+    height: 1.05em;
+    width: auto;
+    max-width: 1.4em;
+    object-fit: contain;
+    vertical-align: -0.16em;
+    margin-right: 0.3em;
+    border-radius: 2px;
+
+    &--wide {
+      height: 0.88em;
+      max-width: none;
+      vertical-align: -0.08em;
+    }
   }
 
   ul {

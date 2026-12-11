@@ -1,5 +1,17 @@
+- title: CHI 2027
+  where: Pittsburgh, US
+  start: 2027-05-10
+  end: 2027-05-14
+- title: AES Symposium 2026
+  where: New York, US
+  start: 2026-11-20
+  end: 2026-11-20
+- title: IJCNLP-AACL 2026
+  where: Hengqin, China
+  start: 2026-11-06
+  end: 2026-11-10
 - title: ACL 2026
-  where: San Diego, United States
+  where: San Diego, US
   start: 2026-07-02
   end: 2026-07-07
 - title: LREC 2026
@@ -18,3 +30,7 @@
   where: Abu Dhabi, UAE
   start: 2025-01-19
   end: 2025-01-24
+- title: LREC-COLING 2024
+  where: Torino, Italy
+  start: 2024-05-20
+  end: 2024-05-25

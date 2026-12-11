@@ -1,25 +1,32 @@
 - title: Research Assistant
-  years: 2024-Present
+  years: 2024-2026
   company: Australian AI Institute, University of Technology Sydney
+  logo: /images/logos/uts.svg
   location: Australia
   mentors:
     - Ling Chen
     - Tao Shen
 - title: Research Assistant
-  years: 2025 Summer
-  company: Shanghai Artificial Intelligence Laboratory
-  location: China
-  mentors:
-    - Jie Fu
-- title: Research Assistant
   years: 2025-Present
   company: ELLIS Institute Finland & University of Turku
+  logo: /images/logos/ellis.png
+  logo_wide: true
   location: Finland
   mentors:
     - Shaoxiong Ji
 - title: Research Assistant
+  years: Summer 2025
+  company: Shanghai Artificial Intelligence Laboratory
+  logo: /images/logos/shailab.png
+  logo_wide: true
+  location: China
+  mentors:
+    - Jie Fu
+- title: Research Assistant
   years: Summer 2023
   company: Xi'an Jiaotong-Liverpool University
+  logo: /images/logos/xjtlu.svg
+  logo_wide: true
   location: China
   mentors:
     - Gan Hong Seng

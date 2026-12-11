@@ -1,20 +1,20 @@
-- title: "Jianfei He"
-  year: 2023-Present
-  description: MS student at The Hong Kong University of Science and Technology
-  location: Hong Kong
-- title: "Lilin Wang"
-  year: 2023-Present
-  description: MS student at University of Pennsylvania
-  location: United States of America
-- title: "Yue Liu"
-  year: 2024-2025
-  description: MS student at University of New South Wales
+- title: "Haotan Guo"
+  year: 2025-2026
+  description: MS student at The University of Sydney (EMNLP 2025, SemEval@ACL 2026)
   location: Australia
 - title: "Jiayuan Ma"
   year: 2024-2025
-  description: MS student at The University of Sydney
+  description: MS student at The University of Sydney (COLING 2025, EMNLP 2025)
   location: Australia
-- title: "Haotan Guo"
-  year: 2025-Present
-  description: MS student at The University of Sydney
+- title: "Yue Liu"
+  year: 2024-2025
+  description: MS student at University of New South Wales (COLING 2025)
   location: Australia
+- title: "Jianfei He"
+  year: 2023-2025
+  description: MS student at The Hong Kong University of Science and Technology (IEEE UIC 2024, EMNLP 2025)
+  location: Hong Kong
+- title: "Lilin Wang"
+  year: 2023-2025
+  description: MS student at University of Pennsylvania (IEEE UIC 2024, ACL 2025)
+  location: US

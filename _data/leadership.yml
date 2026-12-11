@@ -1,0 +1,26 @@
+- role: Founding Board Director (1 of 3 Statutory Initial Directors)
+  years: Aug 2026-Present
+  org: EvalScience, Inc. (US IRS 501(c)(3) Public Charity)
+  logo: /images/logos/evalscience.svg
+  url: https://evalscience.org/
+  location: New York, US
+  description: Co-founded an independent nonprofit (incorporated Aug 2026) setting open evaluation standards for AI agents across healthcare and professional knowledge-work domains.
+- role: Organizer & Peer-Review Lead
+  years: Nov 2026
+  org: Agent Evaluation Science (AES) Symposium, Fall 2026
+  logo: /images/logos/evalscience.svg
+  url: https://evalscience.org/2026fall-nyc/
+  location: New York, US
+  description: "Oversubscribed symposium drawing 1,300 registrations for 150 seats; directed OpenReview peer review of 201 paper submissions across 119 institutions (incl. OpenAI, Google DeepMind, Anthropic, Meta, NVIDIA, and the UK AI Safety Institute) to select 77 presentations."
+- role: Lead Organizer
+  years: Jul 2026
+  org: PsyDefDetect Shared Task, BioNLP@ACL 2026
+  url: https://psydefdetect-shared-task.github.io/
+  location: San Diego, US
+  description: "Led task design, dataset curation, and evaluation protocols across 172 registrants, 21 ranked teams, and 563 submissions from 12 countries; oversaw peer review of 15 accepted system papers."
+- role: Workshop Organizer
+  years: May 2027
+  org: Instantiating Professional Knowledge Work for AI Agents, CHI 2027
+  url: https://evalscience.org/events/chi-2027-workshop/
+  location: Pittsburgh, US
+  description: Co-authored the accepted workshop proposal and lead program design bridging professional workflows and AI agent evaluation.

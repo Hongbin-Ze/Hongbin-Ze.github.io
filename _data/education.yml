@@ -1,22 +1,27 @@
 - university: University of Technology Sydney
-  years: 2024-Present
-  degree: 
+  years: 2024-2026
+  logo: /images/logos/uts.svg
+  degree:
   location: Australia
   description:
-    - Master of Research in Computing Sciences
+    - Master of Science (Research) in Computing Sciences (Australian AI Institute)
+    - "Thesis: *Towards Computational Psychotherapy with Large Language Models*"
 - university: The University of Liverpool
   years: 2019-2023
-  degree: 
+  logo: /images/logos/liverpool.png
+  degree:
   location: United Kingdom
   awards:
-   - First Class Honours
+    - First Class Honours
   description:
     - Bachelor of Engineering in Data Science and Big Data Technology
 - university: Xi'an Jiaotong-Liverpool University
   years: 2019-2023
-  degree: 
+  logo: /images/logos/xjtlu.svg
+  logo_wide: true
+  degree:
   location: China
   awards:
-   - First Class Honours
+    - First Class Honours
   description:
     - Bachelor of Engineering in Data Science and Big Data Technology

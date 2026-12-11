@@ -8,30 +8,25 @@ title: CV
 
 <h1><a href="{{ absolute_url }}/">Hongbin Na</a></h1>
 
-<small class="live-link">Last updated in <time datetime="{{ site.time }}">{{ site.time | date: '%B %Y'}}</time>. Get the latest version at <a href="{{ '/cv' | absolute_url }}">ash-shar.github.io/cv</a>.</small>
+<small class="live-link">Last updated in <time datetime="{{ site.time }}">{{ site.time | date: '%B %Y'}}</time>. Get the latest version at <a href="{{ '/cv' | absolute_url }}">hongbin-ze.github.io/cv</a>.</small>
 
 <div class="header-columns">
   <div>
     <p>
-      Australian AI Institute,<br>
-      University of Technology Sydney<br>
+      <img class="cv-logo" src="/images/logos/uts.svg" alt="UTS">Australian AI Institute, University of Technology Sydney<br>
+      <span class="muted"><img class="cv-logo" src="/images/logos/evalscience.svg" alt="EvalScience">Founding Board Director, <a href="https://evalscience.org/">EvalScience, Inc.</a></span>
     </p>
   </div>
   <div>
     <p class="right-align">
       <a href="{{ absolute_url }}/"><i class="fas fa-link"></i> hongbin-ze.github.io</a><br/>
-      <a href="https://scholar.google.com/citations?user=mxK_3hYAAAAJ"><i class="fas fa-graduation-cap"></i> google scholar</a><br/>
-	  <a href="mailto:hongbin.na@student.uts.edu.au"><i class="fas fa-envelope"></i> hongbin.na@student.uts.edu.au</a>
+      <a href="https://scholar.google.com/citations?user=mxK_3hYAAAAJ"><i class="fas fa-graduation-cap"></i> Google Scholar</a><br/>
+      <a href="https://github.com/Hongbin-Ze"><i class="fab fa-github"></i> github.com/Hongbin-Ze</a><br/>
+      <a href="mailto:{{ site.email }}"><i class="fas fa-envelope"></i> {{ site.email }}</a><br/>
+      <a href="mailto:{{ site.secondary_email }}" class="muted"><i class="far fa-envelope"></i> {{ site.secondary_email }}</a>
     </p>
   </div>
 </div>
-
-
-<!-- <h2>Research Area</h2>
-
-<p>
-To enhance people's ability to understand and communicate large and complex data, I develop methods that richly integrate the capabilities of both people and machines. I combine methods from <strong>visualization</strong>, <strong>data management</strong>, <strong>programming languages</strong>, and <strong>human-computer interaction</strong> to enable effective methods for data analysis and communication. My systems have won awards at premier academic venues, and are used by journalists, data enthusiasts, developers, educators, and the data science community.
-</p> -->
 
 
 <h2><b>Education</b></h2>
@@ -40,19 +35,19 @@ To enhance people's ability to understand and communicate large and complex data
 <article>
   <div class="date-container">
     <span class="date">{{ ed.years | replace: "-", "–" }}</span>
-    <strong class="fill">{{ ed.university }}</strong>
+    <strong class="fill">{% if ed.logo %}<img class="cv-logo{% if ed.logo_wide %} cv-logo--wide{% endif %}" src="{{ ed.logo }}" alt="{{ ed.university }}">{% endif %}{{ ed.university }}</strong>
     <span class="right">{{ ed.location }}</span>
   </div>
   <p>
     {% for des in ed.description %}
       <span>{{ des | markdownify | remove: '<p>' | remove: '</p>' }}</span>{% unless forloop.last %}<br/>{% endunless %}
     {% endfor %}
-	<br/>
-	{% if ed.awards %}
-		{% for award in ed.awards %}
-			<strong class="award"><i class="fas fa-{% if award == "Best Paper Award" %}trophy{% else %}award{% endif %}" aria-hidden="true"></i> {{ award }}</strong>
-		{% endfor %}
-	{% endif %}
+    {% if ed.awards %}
+      <br/>
+      {% for award in ed.awards %}
+        <strong class="award"><i class="fas fa-{% if award contains "Best" %}trophy{% else %}award{% endif %}" aria-hidden="true"></i> {{ award }}</strong>
+      {% endfor %}
+    {% endif %}
   </p>
 </article>
 {% endfor %}
@@ -65,11 +60,11 @@ To enhance people's ability to understand and communicate large and complex data
 <article>
   <div class="date-container">
     <span class="date">{{ pos.years | replace: "-", "–" }}</span>
-    <strong class="fill">{{pos.company}}</strong>
+    <strong class="fill">{% if pos.logo %}<img class="cv-logo{% if pos.logo_wide %} cv-logo--wide{% endif %}" src="{{ pos.logo }}" alt="{{ pos.company }}">{% endif %}{{ pos.company }}</strong>
     <span class="right">{{ pos.location }}</span>
   </div>
   <span>
-    {{pos.title}}{% if pos.short_desc %}, {{ pos.short_desc | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}
+    {{ pos.title }}{% if pos.short_desc %}, {{ pos.short_desc | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}
   </span>
   <p>
     {% if pos.mentors %}
@@ -77,16 +72,51 @@ To enhance people's ability to understand and communicate large and complex data
         {% include person person=mentor %}{% unless forloop.last %}, {% endunless %}
       {% endfor %}<br/>
     {% endif %}
-    {{ pos.description | markdownify | remove: '<p>' | remove: '</p>' }}
-    {% if pos.skills %}
-    <small class="muted">[{% for skill in pos.skills %}{{ skill }}{% unless forloop.last %}, {% endunless %}{% endfor %}]</small>
+    {% if pos.description %}
+      {{ pos.description | markdownify | remove: '<p>' | remove: '</p>' }}
     {% endif %}
   </p>
 </article>
 {% endfor %}
 
 
+<h2><b>Governance &amp; Leadership</b></h2>
 
+{% for lead in site.data.leadership %}
+<article>
+  <div class="date-container">
+    <span class="date">{{ lead.years | replace: "-", "–" }}</span>
+    <strong class="fill">{% if lead.logo %}<img class="cv-logo" src="{{ lead.logo }}" alt="{{ lead.org }}">{% endif %}{% if lead.url %}<a href="{{ lead.url }}">{{ lead.org }}</a>{% else %}{{ lead.org }}{% endif %}</strong>
+    <span class="right">{{ lead.location }}</span>
+  </div>
+  <span>{{ lead.role }}</span>
+  {% if lead.description %}
+  <p class="muted">
+    {{ lead.description }}
+  </p>
+  {% endif %}
+</article>
+{% endfor %}
+
+
+<h2><b>Policy, Guidelines &amp; Media Citations</b></h2>
+
+<article class="pub">
+  <div class="ref-container">US Policy</div>
+  <span class="fill"><img class="cv-logo" src="/images/logos/hhs.png" alt="US HHS"><strong>US Dept. of Health &amp; Human Services (SAMHSA)</strong>, <em>Artificial Intelligence in Mental Health Services</em> (<a href="https://library.samhsa.gov/sites/default/files/ai-mental-health-services-pep26-01-003.pdf#page=32">PEP26-01-003</a>, Aug 2026, Ref. 12).</span>
+</article>
+<article class="pub">
+  <div class="ref-container">EU Policy</div>
+  <span class="fill"><img class="cv-logo" src="/images/logos/nl_gov.png" alt="Dutch Ministry of Health"><strong>Dutch Ministry of Health, Welfare and Sport</strong> (<a href="https://open.overheid.nl/documenten/9a16c4ca-25cc-40cd-9947-96bb1acb3239#page=118"><em>IBO mentale gezondheid en ggz</em></a>, Sep 2025, Ref. 173); and <img class="cv-logo" src="/images/logos/at_parl.png" alt="Austrian Parliament"><strong>Austrian Parliament</strong> (<a href="https://www.parlament.gv.at/dokument/fachinfos/zukunftsthemen/FTA-Monitoring-Bericht_Mai_2026.pdf#page=56"><em>FTA-Monitoring-Bericht</em></a>, May 2026, p. 56).</span>
+</article>
+<article class="pub">
+  <div class="ref-container">Advisory</div>
+  <span class="fill"><img class="cv-logo" src="/images/logos/apa.png" alt="APA"><strong>American Psychological Association (APA)</strong>, <a href="https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-chatbots-wellness-apps-mental-health.pdf#page=13"><em>Health Advisory on Generative AI Chatbots and Wellness Applications for Mental Health</em></a> (Ref. 75).</span>
+</article>
+<article class="pub">
+  <div class="ref-container">Media</div>
+  <span class="fill">Featured in <img class="cv-logo" src="/images/logos/theconversation.png" alt="The Conversation"><a href="https://theconversation.com/the-danger-of-confusing-ai-mental-health-support-with-therapy-285431"><strong>The Conversation</strong> (EN)</a> / <a href="http://ct.moreover.com/?a=57900532962&amp;p=1pl&amp;v=1&amp;x=GmPfFxiJp5aY0gtw-rfueg">(ES)</a> and <img class="cv-logo" src="/images/logos/psychologytoday.png" alt="Psychology Today"><a href="https://www.psychologytoday.com/us/blog/fearless-you/202604/why-chatbots-cant-replace-your-therapist"><strong>Psychology Today</strong></a> (2026); cited on English <img class="cv-logo" src="/images/logos/wikipedia.png" alt="Wikipedia"><a href="https://en.wikipedia.org/wiki/AI_therapist"><strong>Wikipedia</strong> (<em>"AI therapist"</em>)</a>.</span>
+</article>
 
 
 <h2><b>Awards</b></h2>
@@ -127,12 +157,16 @@ To enhance people's ability to understand and communicate large and complex data
       {% assign counter = counter | minus: 1 %}
       <article class="pub">
         <div class="ref-container">{{ type | slice: 0 }}{{ counter }}</div>
-        <strong class="fill">{% if pub.pdf %}<a href="{{ pub.pdf }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{%endif%}</strong>
+        <strong class="fill">{% if pub.pdf %}<a href="{{ pub.pdf }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</strong>
         <div>
           {% for author in pub.authors %}{% include person person=author %}{% unless forloop.last %}, {% endunless %}{% endfor %}<br/>
-          {% if pub.venue or pub.description %}{% if pub.description %}{{ pub.description | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}{{ pub.venue }}{% if pub.venue %}{% endif %} {% endif %}{{ pub.year }}
+          {% if pub.venue or pub.description %}{% if pub.description %}{{ pub.description | markdownify | remove: '<p>' | remove: '</p>' }}{% endif %}{{ pub.venue }} {% endif %}{{ pub.year }}
 
-          {% if pub.link or pub.pdf or pub.video or pub.blog or pub.slides or pub.doi %}
+          {% if pub.badge %}
+            <div class="muted" style="font-size: 0.82rem;">{{ pub.badge }}</div>
+          {% endif %}
+
+          {% if pub.link or pub.pdf or pub.video or pub.blog or pub.slides or pub.doi or pub.code %}
             <div class="extra-links">
             {% if pub.pdf %}
               <a href="{{ pub.pdf }}">
@@ -146,7 +180,7 @@ To enhance people's ability to understand and communicate large and complex data
             {% endif %}
             {% if pub.blog %}
               <a href="{{ pub.blog }}">
-                <i class="fas fa-newspaper" aria-hidden="true"></i> Article
+                <i class="fas fa-newspaper" aria-hidden="true"></i> Media
               </a>
             {% endif %}
             {% if pub.video %}
@@ -154,29 +188,20 @@ To enhance people's ability to understand and communicate large and complex data
                 <i class="fas fa-film" aria-hidden="true"></i> Video
               </a>
             {% endif %}
-			{% if pub.recording %}
-				<a href="{{ pub.recording }}">
-					<i class="fas fa-video" aria-hidden="true"></i> Recording
-				</a>
-			{% endif %}
-			{% if pub.code %}
-			  <a href="{{ pub.code }}">
-				<i class="fab fa-github" aria-hidden="true"></i> Code
-			  </a>
-			{% endif %}
-            <!-- {% if pub.doi %}
-              <a href="https://www.doi2bib.org/bib/{{ pub.doi }}">
-                <i class="fas fa-book" aria-hidden="true"></i> Bibtex
+            {% if pub.recording %}
+              <a href="{{ pub.recording }}">
+                <i class="fas fa-video" aria-hidden="true"></i> Recording
               </a>
-            {% elsif pub.arxiv %}
-              <a href="https://arxiv2bibtex.org/?q={{ pub.arxiv | cgi_escape }}">
-                <i class="fas fa-book" aria-hidden="true"></i> Bibtex
+            {% endif %}
+            {% if pub.code %}
+              <a href="{{ pub.code }}">
+                <i class="fab fa-github" aria-hidden="true"></i> Code
               </a>
-            {% endif %} -->
+            {% endif %}
             </div>
           {% endif %}
 
-          {% for award in pub.awards %}<strong class="award"><i class="fas fa-{% if award == "Best Paper Award" or award == "Best Academic Demo Award" or award == "Outstanding Paper Award" %}trophy{% else %}award{% endif %}" aria-hidden="true"></i> {{ award }}</strong>{% endfor %}
+          {% for award in pub.awards %}<strong class="award"><i class="fas fa-{% if award contains "Best" or award contains "Outstanding" or award contains "Top 1%" %}trophy{% else %}award{% endif %}" aria-hidden="true"></i> {{ award }}</strong>{% endfor %}
         </div>
       </article>
     {% endif %}
@@ -198,32 +223,17 @@ To enhance people's ability to understand and communicate large and complex data
     <span class="muted">
       {{ mentor.description }}
     </span>
-    {% if mentor.who %}
-      <h4>Mentored:</h4>
-      <ul>
-      {% for person in mentor.who %}
-        <li class="muted">{% include person person=person %}</li>
-      {% endfor %}
-      </ul>
-    {% endif %}
   </p>
 {% endfor %}
 
 
-
-
 <h2><b>Service</b></h2>
-	{% for service in site.data.service %}
-
-	<article class="pub">
-		<div class="ref-container">{{ service.position }}</div>
-			<span class="fill">{{ service.at }}</span>
-			<div></div>
-	</article>
-
-	{% endfor %}
-
-
-
+{% for service in site.data.service %}
+  <article class="pub">
+    <div class="ref-container">{{ service.position }}</div>
+    <span class="fill">{{ service.at }}</span>
+    <div></div>
+  </article>
+{% endfor %}
 
 </section>
