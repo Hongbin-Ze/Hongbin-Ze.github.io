@@ -1,12 +1,13 @@
 # Site settings
 title: Hongbin Na
 email: hongbinacl@gmail.com
-secondary_email: hongbin.na@student.uts.edu.au
+secondary_email: hongbin@evalscience.org
+tertiary_email: hongbin.na@student.uts.edu.au
 description: > # this means to ignore newlines until "baseurl:"
    AI Researcher (MSc by Research, Australian AI Institute, University of Technology Sydney) & Founding Board Director of EvalScience, Inc.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://hongbin-ze.github.io/" # the base hostname & protocol for your site
-production_url: "https://hongbin-ze.github.io/"
+url: "https://hongbin-ze.github.io" # the base hostname & protocol for your site
+production_url: "https://hongbin-ze.github.io"
 github_username: hongbin-ze
 permalink: /blog/:year/:month/:title.html
 

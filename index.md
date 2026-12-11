@@ -28,6 +28,7 @@ I’m always open to collaborating with graduate and undergraduate students, par
 {:.no-list}
 * <a href="mailto:{{ site.email }}">{{ site.email }}</a>
 * <a href="mailto:{{ site.secondary_email }}" class="secondary-email">{{ site.secondary_email }}</a>
+* <a href="mailto:{{ site.tertiary_email }}" class="secondary-email">{{ site.tertiary_email }}</a>
 </div>
 
 </div>
